@@ -84,3 +84,14 @@ Welcome to the SQL-APIConsumer wiki!
 	`, [message]		VARCHAR(20) '$.message'`
 	`, [code]		INT			'$.code'`
     `);`
+
+### **Sample of calling Authentication Get/POST Method**
+
+     EXEC [dbo].APICaller_POST  
+	   @URL = ' http://localhost:5000/api/auth/login'
+	, @Body = '{"username": "geraldo","password": "password"}'
+
+ 
+	EXEC [dbo].APICaller_GETAuth 
+	    @URL = 'http://localhost:5000/api/values'
+	   , @Token = 'Bearer aeyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIxIiwidW5pcXVlX25hbWUiOiJnZXJhbGRvIiwibmJmIjoxNTM4MTA3NDkxLCJleHAiOjE1MzgxOTM4OTEsImlhdCI6MTUzODEwNzQ5MX0.j9kX5KXJP6yHBJZZK07tNQayyUkuQf8CtoDDDwdPISZy0eb9RQvnooB3oMND54-5Yzv5LMO9nuM69t2PJh5iXw'
